@@ -1,0 +1,75 @@
+# Cursor rules for Marko (components, scripts, CSS, SSR)
+
+Purpose: Encode Marko best practices to avoid SSR/dev pitfalls and keep components robust.
+
+Primary sources:
+- Separation of concerns: https://markojs.com/docs/explanation/separation-of-concerns
+- Typing input (TypeScript): https://markojs.com/docs/reference/typescript#typing-input
+- Core tag: script (static/module scope): https://markojs.com/docs/reference/core-tag#script
+- Core tag: const + tag variables: https://markojs.com/docs/reference/core-tag#const and https://markojs.com/docs/language#tag-variables
+- Language: expressions and input: https://markojs.com/docs/language#javascript-expressions and https://markojs.com/docs/language#input
+- Core tag: html-script (native <script>): https://markojs.com/docs/reference/core-tag#html-script
+
+Component rules
+- Place reusable tags under `src/tags`; use kebab-case or PascalCase consistently.
+- Export `interface Input` from the tag to type attributes. Prefer extending `Marko.Input<"tag">` to inherit native attrs when wrapping a native element.
+- Prefer binding directly to `input.*` in attributes. This is the most robust in SSR/dev.
+- If you need per-render locals, use tag variables (`<const|x|=.../>`) — do not compute render-time values in the `<script>` core tag (it is static/module scope).
+- Avoid destructuring locals purely to feed attributes; use `input.*` or tag variables instead.
+
+Script and client code
+- Use `<html-script type="module" src="...">` for real HTML script tags with attributes. The Marko `<script>` core tag is for static code (types, exports, helpers), not runtime DOM code.
+- Put client initializers (e.g., icon libraries) in `src/*.client.ts` and include them from a layout via `<html-script type="module" src="/src/xyz.client.ts"/>`.
+
+CSS
+- Global/framework CSS: `import '@picocss/pico/css/pico.min.css'` at a top-level layout, or `<link rel="stylesheet" href="...">`.
+- The Marko `<style>` tag is for inline CSS inside a tag file. Do not attempt to link external CSS via `<style src=...>` — use `<link>` instead.
+
+Testing run modes
+- Dev: `pnpm dev`. Prod: `pnpm build && pnpm start`. Preview (when available): `pnpm preview`.
+- Verify both dev and prod when changing template variable usage, as SSR can surface scope issues that builds might not.
+
+Checklists
+- Identifier not defined at render: ensure you use `input.*` or define a tag variable via `<const|x|=.../>` in the template scope.
+- Using `<const>`: must include a tag variable name in pipes syntax, e.g., `<const|size|=(...) />`.
+- Need a native `<script>` tag? Use `<html-script ...>` (not the Marko `<script>` core tag).
+- Wrapping native tags (e.g., icons rendered as `<i>`): extend `Marko.Input<"i">` in your tag `Input` type.
+
+Examples
+// Typing Input
+// https://markojs.com/docs/reference/typescript#typing-input
+export interface Input extends Marko.Input<"i"> {
+  name: string;
+  size?: number | string;
+  label?: string;
+}
+
+// Robust attribute bindings using input.*
+<i
+  data-lucide=input.name
+  class=["lucide", input.class]
+  style=(
+    typeof input.size === "number"
+      ? `width: ${input.size}px; height: ${input.size}px;`
+      : `width: ${(input.size ?? "1.25rem")}; height: ${(input.size ?? "1.25rem")};`
+  )
+  aria-label=input.label
+  aria-hidden=(input.label ? undefined : "true")
+  role=(input.label ? "img" : undefined)
+/>
+
+// Per-render locals via tag variables
+// https://markojs.com/docs/reference/core-tag#const
+<const|size|=(input.size ?? "1.25rem")/>
+<const|styleStr|=(
+  typeof size === "number"
+    ? `width: ${size}px; height: ${size}px;`
+    : `width: ${size}; height: ${size};`
+) />
+<i style=styleStr/>
+
+// Native module script include
+// https://markojs.com/docs/reference/core-tag#html-script
+<html-script type="module" src="/src/icons.client.ts"></html-script>
+
+
