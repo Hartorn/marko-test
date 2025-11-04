@@ -1,0 +1,27 @@
+export interface Input extends Marko.Input<"span"> {
+  variant?: "default" | "secondary" | "contrast" | "outline";
+  content?: Marko.Body;
+}
+
+<const/variantClass=(
+  input.variant === "secondary" ? "secondary" :
+  input.variant === "contrast" ? "contrast" :
+  input.variant === "outline" ? "outline" :
+  undefined
+) />
+
+<span class=["ui-badge", variantClass, input.class] style=input.style>
+  <${input.content}/>
+</span>
+
+<style>
+  .ui-badge {
+    display: inline-block;
+    border-radius: 9999px;
+    padding: .125rem .5rem;
+    font-size: .875rem;
+    line-height: 1;
+  }
+</style>
+
+

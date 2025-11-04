@@ -1,0 +1,14 @@
+export interface Input extends Marko.Input<"input"> {
+  label?: string;
+  checked?: boolean;
+}
+
+<label class=input.class style=input.style>
+  <const/{ label, ...attrs }=input/>
+  <input type="checkbox" ...attrs />
+  <if=label>
+    ${label}
+  </if>
+</label>
+
+

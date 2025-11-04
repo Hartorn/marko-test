@@ -1,0 +1,22 @@
+export interface Input extends Marko.Input<"input"> {
+  label?: string;
+  hint?: string;
+  invalid?: boolean;
+}
+
+<const/{ label, hint, invalid, ...attrs }=input/>
+
+<if=label>
+  <label class=input.class style=input.style>
+    ${label}
+    <input ...attrs aria-invalid=(invalid ? "true" : undefined) />
+    <if=hint>
+      <small>${hint}</small>
+    </if>
+  </label>
+</if>
+<else>
+  <input ...attrs aria-invalid=(invalid ? "true" : undefined) />
+</else>
+
+

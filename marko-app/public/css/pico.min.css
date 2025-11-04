@@ -1,0 +1,6 @@
+/* Local proxy to Pico CSS via CDN to avoid node_modules path issues.
+   If you prefer a fully offline copy, replace this file with the contents
+   of node_modules/@picocss/pico/css/pico.min.css. */
+@import url("https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css");
+
+

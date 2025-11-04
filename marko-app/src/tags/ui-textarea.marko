@@ -1,0 +1,45 @@
+export interface Input extends Marko.Input<"textarea"> {
+  label?: string;
+  hint?: string;
+  invalid?: boolean;
+  value?: string;
+  rows?: number;
+}
+
+<const/{ label, hint, invalid, value, rows }=input/>
+<const/rowsVal=(rows ?? 3)/>
+
+<if=label>
+  <label class=input.class style=input.style>
+    ${label}
+    <textarea
+      id=input.id
+      name=input.name
+      placeholder=input.placeholder
+      required=input.required
+      disabled=input.disabled
+      rows=rowsVal
+      class=input.class
+      style=input.style
+      aria-invalid=(invalid ? "true" : undefined)
+    >${value ?? ""}</textarea>
+    <if=hint>
+      <small>${hint}</small>
+    </if>
+  </label>
+</if>
+<else>
+  <textarea
+    id=input.id
+    name=input.name
+    placeholder=input.placeholder
+    required=input.required
+    disabled=input.disabled
+    rows=rowsVal
+    class=input.class
+    style=input.style
+    aria-invalid=(invalid ? "true" : undefined)
+  >${value ?? ""}</textarea>
+</else>
+
+

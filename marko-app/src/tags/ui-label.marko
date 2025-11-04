@@ -1,0 +1,9 @@
+export interface Input extends Marko.Input<"label"> {
+  content?: Marko.Body;
+}
+
+<label class=input.class style=input.style>
+  <${input.content}/>
+</label>
+
+

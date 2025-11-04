@@ -1,39 +1,92 @@
 <div class="container">
-  <header>
-    <img src="./logo.svg" alt="Marko" class="logo">
-  </header>
-  <main>
+  <h1>UI Components Demo</h1>
+
+  <section>
+    <h2>Buttons</h2>
     <p>
-      <Icon name="home" label="Home"/>
-      <Icon name="search" label="Search"/>
-      <Icon name="settings" label="Settings"/>
-      <Icon name="menu" size=20 label="Menu" class="contrast"/>
+      <ui-button>Default</ui-button>
+      <ui-button variant="secondary">Secondary</ui-button>
+      <ui-button variant="contrast">Contrast</ui-button>
+      <ui-button variant="outline">Outline</ui-button>
+      <ui-button size="sm">Small</ui-button>
+      <ui-button size="lg">Large</ui-button>
     </p>
+  </section>
+
+  <section>
+    <h2>Badge</h2>
     <p>
-      Edit
-      <code>./src/routes/+page.marko</code>
-       and save to reload.
+      <ui-badge>New</ui-badge>
+      <ui-badge variant="secondary">Info</ui-badge>
+      <ui-badge variant="contrast">Alert</ui-badge>
+      <ui-badge variant="outline">Outline</ui-badge>
     </p>
-    <a href="https://markojs.com/docs/introduction/getting-started">
-      Learn Marko
-    </a>
-  </main>
+  </section>
+
+  <section>
+    <h2>Card</h2>
+    <ui-card>
+      <@header>
+        <h3>Card header</h3>
+      </@header>
+      <@content>
+        <p>Card body content with <a href="#">a link</a>.</p>
+      </@content>
+      <@footer>
+        <small>Card footer</small>
+      </@footer>
+    </ui-card>
+  </section>
+
+  <section>
+    <h2>Inputs</h2>
+    <div>
+      <ui-input type="text" label="Your name" hint="First and last"/>
+      <ui-textarea label="Message" value="Type here…" rows=4/>
+      <ui-select options=[{ value: "a", label: "Option A" }, { value: "b", label: "Option B" }] />
+      <ui-checkbox label="Accept terms"/>
+      <ui-radio-group name="rg" legend="Pick one" options=[
+        { label: "One", value: "1" }, { label: "Two", value: "2" }
+      ] value="1" />
+    </div>
+  </section>
+
+  <section>
+    <h2>Navigation / Overlays</h2>
+    <p>
+      <ui-tooltip text="Search tip">
+        <ui-button variant="outline"><ui-icon name="search" label="Search"/> Search</ui-button>
+      </ui-tooltip>
+    </p>
+    <ui-tabs value="t1">
+      <@tab id="t1" label="Tab 1">
+        <p>Tab one content</p>
+      </@tab>
+      <@tab id="t2" label="Tab 2">
+        <p>Tab two content</p>
+      </@tab>
+    </ui-tabs>
+    <br/>
+    <ui-dialog title="Example dialog">
+      <@content>
+        <p>Hello from dialog</p>
+      </@content>
+    </ui-dialog>
+  </section>
+
+  <section>
+    <h2>Utilities</h2>
+    <p>
+      <ui-separator/>
+      <ui-spinner label="Loading"/>
+      <ui-icon name="home" label="Home"/>
+    </p>
+  </section>
 </div>
-<mouse-mask/>
 
 <style>
-  .container {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    font-size: clamp(1em, 2vw, 2em);
-    padding: 1em;
-    box-sizing: border-box;
-    height: 100%;
-    width: 100%;
-  }
-  img.logo {
-    width: 12em;
-  }
+  .container { padding: 1rem; }
+  section { margin: 1rem 0; }
+  section > p > * { margin-right: .5rem; }
 </style>
+

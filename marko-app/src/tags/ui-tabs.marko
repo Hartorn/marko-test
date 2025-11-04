@@ -1,0 +1,38 @@
+export interface Input extends Marko.Input<"div"> {
+  tab?: Marko.AttrTag<{ id: string; label: string; content?: Marko.Body }>;
+  value?: string;
+}
+
+<const/firstId=(input.tab && [...input.tab][0] ? [...input.tab][0].id : undefined)/>
+<let/activeId=(input.value ?? firstId)/>
+
+<div class=input.class style=input.style>
+  <div role="tablist">
+    <for|t| of=input.tab>
+      <button
+        id=("tab-" + t.id)
+        role="tab"
+        aria-selected=(t.id === activeId ? "true" : "false")
+        aria-controls=("panel-" + t.id)
+        type="button"
+        onClick=(() => (activeId = t.id))>
+        ${t.label}
+      </button>
+    </for>
+  </div>
+  <for|t| of=input.tab>
+    <section
+      id=("panel-" + t.id)
+      role="tabpanel"
+      aria-labelledby=("tab-" + t.id)
+      hidden=(t.id === activeId ? undefined : true)>
+      <${t.content}/>
+    </section>
+  </for>
+  <style>
+    [role="tablist"] { display: flex; gap: .5rem; }
+    [role="tab"][aria-selected="true"] { border-bottom: 2px solid currentColor; }
+  </style>
+  </div>
+
+

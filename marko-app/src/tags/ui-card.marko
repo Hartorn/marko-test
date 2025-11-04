@@ -1,0 +1,30 @@
+export interface Input extends Marko.Input<"article"> {
+  header?: Marko.AttrTag<Marko.Body>;
+  content?: Marko.AttrTag<Marko.Body>;
+  footer?: Marko.AttrTag<Marko.Body>;
+  elevated?: boolean;
+}
+
+<article class=[input.class] style=input.style>
+  <if=input.header>
+    <header>
+      <for|h| of=input.header>
+        <${h}/>
+      </for>
+    </header>
+  </if>
+  <div>
+    <for|c| of=input.content>
+      <${c}/>
+    </for>
+  </div>
+  <if=input.footer>
+    <footer>
+      <for|f| of=input.footer>
+        <${f}/>
+      </for>
+    </footer>
+  </if>
+</article>
+
+

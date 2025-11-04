@@ -1,0 +1,21 @@
+export interface Input extends Marko.Input<"span"> {
+  label?: string;
+}
+
+<span class=["ui-spinner", input.class] style=input.style aria-busy="true" aria-label=input.label />
+
+<style>
+  @keyframes ui-spinner-spin { to { transform: rotate(360deg); } }
+  .ui-spinner::before {
+    content: "";
+    display: inline-block;
+    width: 1em; height: 1em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: ui-spinner-spin .8s linear infinite;
+    vertical-align: -0.125em;
+  }
+</style>
+
+

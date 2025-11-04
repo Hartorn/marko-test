@@ -1,0 +1,20 @@
+export interface Input extends Marko.Input<"fieldset"> {
+  name: string;
+  legend?: string;
+  options: { label: string; value: string; disabled?: boolean }[];
+  value?: string;
+}
+
+<fieldset class=input.class style=input.style>
+  <if=input.legend>
+    <legend>${input.legend}</legend>
+  </if>
+  <for|opt| of=input.options>
+    <label>
+      <input type="radio" name=input.name value=opt.value checked=(opt.value === input.value) disabled=opt.disabled />
+      ${opt.label}
+    </label>
+  </for>
+</fieldset>
+
+

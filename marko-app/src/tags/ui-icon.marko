@@ -5,14 +5,18 @@ export interface Input extends Marko.Input<"i"> {
   label?: string;
 }
 
+<const/size=(input.size ?? "1.25rem")/>
+<const/styleStr=(
+  typeof size === "number"
+    ? `width: ${size}px; height: ${size}px;`
+    : `width: ${size}; height: ${size};`
+)/>
+
 <i
   data-lucide=input.name
-  class=["lucide", input.class]
-  style=(
-    typeof input.size === "number"
-      ? `width: ${input.size}px; height: ${input.size}px;`
-      : `width: ${(input.size ?? "1.25rem")}; height: ${(input.size ?? "1.25rem")};`
-  )
+  class=["ui-icon", input.class]
+  style=styleStr
+  stroke-width=input.strokeWidth
   aria-label=input.label
   aria-hidden=(input.label ? undefined : "true")
   role=(input.label ? "img" : undefined)

@@ -14,8 +14,31 @@ Component rules
 - Place reusable tags under `src/tags`; use kebab-case or PascalCase consistently.
 - Export `interface Input` from the tag to type attributes. Prefer extending `Marko.Input<"tag">` to inherit native attrs when wrapping a native element.
 - Prefer binding directly to `input.*` in attributes. This is the most robust in SSR/dev.
-- If you need per-render locals, use tag variables (`<const|x|=.../>`) — do not compute render-time values in the `<script>` core tag (it is static/module scope).
+- If you need per-render locals, use tag variables with slash syntax (`<const/x=(...) />`) — do not compute render-time values in the `<script>` core tag (it is static/module scope).
 - Avoid destructuring locals purely to feed attributes; use `input.*` or tag variables instead.
+
+Core tag syntax (HTML syntax)
+- Control-flow: use `<if=condition>` (attribute form), not `<if(condition)>`. For else branches, use sibling tags: `<if=...>…</if>` then `<else>…</else>` (or `<else if=...>` chains); alternatively, use two separate `<if>` blocks.
+- Tag variables: `<const/name=(...) />` (slash form); do not use pipes or types on `<const>`.
+
+Custom tag resolution
+- Tag name maps to filename. For nested paths you can use slashes (`<ui/button>`), or prefer hyphenated top-level tags under `src/tags` (e.g., file `src/tags/ui-button.marko` → `<ui-button>`).
+
+Content/bodies (no JSX in attributes)
+- Do not pass arrow functions/JSX in attributes. Use attribute tags for sections/slots (e.g., `<@header>`, `<@content>`, `<@footer>`) and type with `Marko.AttrTag`/`Marko.Body`.
+
+Class merging
+- You can merge classes via `class=[...]` or a single string (e.g., concatenate variant + `input.class`). Keep it SSR-safe and simple.
+
+Native attribute spreading
+- When wrapping native tags and adding custom props (e.g., `label`, `hint`, `content`, `options`), do NOT spread `...input` onto native elements. Filter custom props first and only spread the remaining native attributes:
+  - Use tag-variable destructuring: `<const/{ label, hint, content, ...attrs }=input/>` then bind `<input ...attrs/>` or `<textarea ...attrs/>`.
+  - Alternatively, bind native attributes explicitly. This avoids leaking functions (like `Marko.Body`) into native attributes during SSR.
+
+Native attribute spreading
+- When wrapping native tags and adding custom props (e.g., `label`, `hint`, `content`, `options`), do NOT spread `...input` onto native elements. Filter custom props first and only spread the remaining native attributes:
+  - Use tag-variable destructuring: `<const/{ label, hint, content, ...attrs }=input/>` then bind `<input ...attrs/>` or `<textarea ...attrs/>`.
+  - Alternatively, bind native attributes explicitly. This avoids leaking functions (like `Marko.Body`) into native attributes during SSR.
 
 Script and client code
 - Use `<html-script type="module" src="...">` for real HTML script tags with attributes. The Marko `<script>` core tag is for static code (types, exports, helpers), not runtime DOM code.
@@ -31,7 +54,7 @@ Testing run modes
 
 Checklists
 - Identifier not defined at render: ensure you use `input.*` or define a tag variable via `<const|x|=.../>` in the template scope.
-- Using `<const>`: must include a tag variable name in pipes syntax, e.g., `<const|size|=(...) />`.
+- Using `<const>`: must include a tag variable name using slash syntax, e.g., `<const/size=(...) />`.
 - Need a native `<script>` tag? Use `<html-script ...>` (not the Marko `<script>` core tag).
 - Wrapping native tags (e.g., icons rendered as `<i>`): extend `Marko.Input<"i">` in your tag `Input` type.
 
@@ -58,10 +81,10 @@ export interface Input extends Marko.Input<"i"> {
   role=(input.label ? "img" : undefined)
 />
 
-// Per-render locals via tag variables
+// Per-render locals via tag variables (slash syntax)
 // https://markojs.com/docs/reference/core-tag#const
-<const|size|=(input.size ?? "1.25rem")/>
-<const|styleStr|=(
+<const/size=(input.size ?? "1.25rem")/>
+<const/styleStr=(
   typeof size === "number"
     ? `width: ${size}px; height: ${size}px;`
     : `width: ${size}; height: ${size};`

@@ -1,0 +1,10 @@
+export interface Input extends Marko.Input<"span"> {
+  text?: string;
+  content?: Marko.Body;
+}
+
+<span class=input.class style=input.style title=(input.text)>
+  <${input.content}/>
+</span>
+
+

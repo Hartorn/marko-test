@@ -1,0 +1,18 @@
+export interface Input extends Marko.Input<"select"> {
+  options?: Array<{ value: string; label: string; disabled?: boolean }>;
+  content?: Marko.Body;
+}
+
+<const/{ options, content, ...attrs }=input/>
+<select ...attrs>
+  <if=options>
+    <for|opt| of=options>
+      <option value=opt.value disabled=opt.disabled>${opt.label}</option>
+    </for>
+  </if>
+  <else>
+    <${content}/>
+  </else>
+</select>
+
+

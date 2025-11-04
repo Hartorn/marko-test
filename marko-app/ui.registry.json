@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "source": "https://ui.shadcn.com/docs/components",
+  "mapping": [
+    { "name": "Button", "file": "src/tags/ui-button.marko", "status": "planned", "notes": "Variants map to Pico: secondary, contrast, outline" },
+    { "name": "Badge", "file": "src/tags/ui-badge.marko", "status": "planned", "notes": "<span>, Pico variants" },
+    { "name": "Card", "file": "src/tags/ui-card.marko", "status": "planned", "notes": "<article> with header/body/footer" },
+    { "name": "Input", "file": "src/tags/ui-input.marko", "status": "planned", "notes": "<input>, optional label/hint" },
+    { "name": "Label", "file": "src/tags/ui-label.marko", "status": "planned", "notes": "<label> wrapper or standalone" },
+    { "name": "Select", "file": "src/tags/ui-select.marko", "status": "planned", "notes": "<select><option>" },
+    { "name": "Textarea", "file": "src/tags/ui-textarea.marko", "status": "planned", "notes": "<textarea> with label/hint" },
+    { "name": "Checkbox", "file": "src/tags/ui-checkbox.marko", "status": "planned", "notes": "<input type=checkbox> with label" },
+    { "name": "Radio Group", "file": "src/tags/ui-radio-group.marko", "status": "planned", "notes": "<fieldset><legend> radios" },
+    { "name": "Switch", "file": "src/tags/ui-switch.marko", "status": "planned", "notes": "checkbox under role=switch" },
+    { "name": "Tooltip", "file": "src/tags/ui-tooltip.marko", "status": "planned", "notes": "title attr minimal; enhance later" },
+    { "name": "Dialog", "file": "src/tags/ui-dialog.marko", "status": "planned", "notes": "<dialog> semantic" },
+    { "name": "Tabs", "file": "src/tags/ui-tabs.marko", "status": "planned", "notes": "role=tablist + panels" },
+    { "name": "Icon", "file": "src/tags/Icon.marko", "status": "ready", "notes": "Lucide wrapper" },
+    { "name": "Spinner", "file": "src/tags/ui-spinner.marko", "status": "planned", "notes": "<progress> or aria-busy" },
+    { "name": "Separator", "file": "src/tags/ui-separator.marko", "status": "planned", "notes": "<hr>" }
+  ]
+}
