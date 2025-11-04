@@ -5,15 +5,19 @@ export interface Input extends Marko.Input<"span"> {
 <span class=["ui-spinner", input.class] style=input.style aria-busy="true" aria-label=input.label />
 
 <style>
-  @keyframes ui-spinner-spin { to { transform: rotate(360deg); } }
+  @keyframes ui-spin { to { transform: rotate(360deg); } }
+  :where(.ui-spinner) { --thickness: 2px; }
+  .ui-spinner { display: inline-block; line-height: 1; }
   .ui-spinner::before {
     content: "";
     display: inline-block;
-    width: 1em; height: 1em;
-    border: 2px solid currentColor;
-    border-right-color: transparent;
+    width: 1em;
+    height: 1em;
     border-radius: 50%;
-    animation: ui-spinner-spin .8s linear infinite;
+    background: conic-gradient(currentColor 0 72deg, transparent 72deg);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(50% - var(--thickness)), #000 0);
+            mask: radial-gradient(farthest-side, transparent calc(50% - var(--thickness)), #000 0);
+    animation: ui-spin .8s linear infinite;
     vertical-align: -0.125em;
   }
 </style>
