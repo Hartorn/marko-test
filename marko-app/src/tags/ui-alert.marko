@@ -1,0 +1,28 @@
+export interface Input extends Marko.Input<"div"> {
+  title?: string;
+  variant?: "info" | "success" | "warning" | "error";
+  content?: Marko.Body;
+}
+
+<const/v=(input.variant ?? "info")/>
+
+<div class=["ui-alert", `ui-alert--${v}`, input.class] style=input.style role=(v === "error" ? "alert" : "status")>
+  <if=input.title>
+    <strong class="ui-alert__title">${input.title}</strong>
+  </if>
+  <div class="ui-alert__content">
+    <${input.content}/>
+  </div>
+</div>
+
+<style>
+  .ui-alert { padding: .75rem 1rem; border-radius: .5rem; border: 1px solid; }
+  .ui-alert__title { display: block; margin-bottom: .25rem; }
+  .ui-alert--info { background: rgba(0, 153, 204, .1); border-color: #099; }
+  .ui-alert--success { background: rgba(0, 153, 136, .12); border-color: #098; }
+  .ui-alert--warning { background: rgba(255, 204, 0, .12); border-color: #fc0; }
+  .ui-alert--error { background: rgba(255, 80, 80, .12); border-color: #e55; }
+</style>
+
+
+

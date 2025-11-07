@@ -1,0 +1,27 @@
+export interface Input extends Marko.Input<"div"> {
+  width?: string | number;
+  height?: string | number;
+  circle?: boolean;
+}
+
+<const/w=(typeof input.width === "number" ? `${input.width}px` : (input.width ?? "100%")) />
+<const/h=(typeof input.height === "number" ? `${input.height}px` : (input.height ?? "1rem")) />
+
+<div class=["ui-skeleton", input.circle ? "ui-skeleton--circle" : undefined, input.class] style=("width: " + w + "; height: " + h + ";" + (input.style ?? "")) />
+
+<style>
+  @keyframes ui-skeleton-shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+  .ui-skeleton {
+    display: inline-block; border-radius: .375rem; overflow: hidden;
+    background: linear-gradient(90deg, rgba(255,255,255,.07) 25%, rgba(255,255,255,.15) 37%, rgba(255,255,255,.07) 63%);
+    background-size: 200% 100%;
+    animation: ui-skeleton-shimmer 1.2s linear infinite;
+  }
+  .ui-skeleton--circle { border-radius: 999px; }
+</style>
+
+
+

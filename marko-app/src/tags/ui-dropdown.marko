@@ -1,0 +1,40 @@
+export interface Input extends Marko.Input<"details"> {
+  trigger?: Marko.AttrTag<Marko.Body>;
+  content?: Marko.AttrTag<Marko.Body>;
+}
+
+<details class=["ui-dropdown", input.class] style=input.style>
+  <summary class="ui-dropdown__trigger">
+    <${input.trigger}/>
+  </summary>
+  <div class="ui-dropdown__content" role="menu">
+    <${input.content}/>
+  </div>
+</details>
+
+<style>
+  .ui-dropdown { display: inline-block; position: relative; }
+  .ui-dropdown__trigger { cursor: pointer; list-style: none; }
+  .ui-dropdown__trigger::-webkit-details-marker { display: none; }
+  .ui-dropdown[open] > .ui-dropdown__content {
+    opacity: 1; transform: scale(1); pointer-events: auto;
+  }
+  .ui-dropdown__content {
+    position: absolute; z-index: 20; min-width: 12rem;
+    margin-top: .25rem; padding: .25rem; border-radius: .375rem;
+    background: var(--pico-background-color, #111);
+    border: 1px solid var(--pico-muted-border-color, #333);
+    box-shadow: 0 6px 16px rgba(0,0,0,.3);
+    opacity: 0; transform: scale(.98); transition: .12s ease;
+    pointer-events: none;
+  }
+  .ui-dropdown__content [role="menuitem"], .ui-dropdown__content a, .ui-dropdown__content button {
+    display: block; width: 100%; text-align: left; padding: .5rem .6rem; border-radius: .25rem;
+  }
+  .ui-dropdown__content [role="menuitem"]:hover, .ui-dropdown__content a:hover, .ui-dropdown__content button:hover {
+    background: rgba(255,255,255,.06);
+  }
+</style>
+
+
+

@@ -1,0 +1,42 @@
+export interface Input extends Marko.Input<"div"> {
+  type?: string;
+  placeholder?: string;
+  value?: string;
+  name?: string;
+  id?: string;
+  disabled?: boolean;
+  prefix?: Marko.AttrTag<Marko.Body>;
+  suffix?: Marko.AttrTag<Marko.Body>;
+}
+
+<div class=["ui-input-group", input.class] style=input.style>
+  <if=input.prefix>
+    <span class="ui-input-group__affix ui-input-group__prefix"><${input.prefix}/></span>
+  </if>
+  <input
+    type=(input.type ?? "text")
+    id=input.id
+    name=input.name
+    placeholder=input.placeholder
+    value=input.value
+    disabled=input.disabled
+  />
+  <if=input.suffix>
+    <span class="ui-input-group__affix ui-input-group__suffix"><${input.suffix}/></span>
+  </if>
+</div>
+
+<style>
+  .ui-input-group {
+    display: inline-flex; align-items: stretch; gap: 0;
+    border: 1px solid var(--pico-muted-border-color, #666);
+    border-radius: .375rem; overflow: hidden;
+  }
+  .ui-input-group > input { border: none; outline: none; padding: .5rem .6rem; min-width: 12rem; }
+  .ui-input-group__affix { display: inline-flex; align-items: center; padding: .5rem .6rem; background: var(--pico-muted-color, rgba(255,255,255,.05)); }
+  .ui-input-group__prefix { border-right: 1px solid var(--pico-muted-border-color, #666); }
+  .ui-input-group__suffix { border-left: 1px solid var(--pico-muted-border-color, #666); }
+</style>
+
+
+
